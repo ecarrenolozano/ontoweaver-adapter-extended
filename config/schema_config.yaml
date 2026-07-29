@@ -1,0 +1,92 @@
+#-------------------------------------------------------------------
+#-------------------------      NODES      -------------------------
+#-------------------------------------------------------------------
+#====   PARENT NODES
+protein:
+    represented_as: node
+    preferred_id: uniprot
+    input_label: protein
+    properties:
+        genesymbol: str
+        raw_genesymbol: str
+        ncbi_tax_id: str
+        entity_type: str
+        data_quality_note: str
+
+#====   INHERITED NODES
+protein_source:
+    is_a: protein
+    represented_as: node
+    preferred_id: uniprot
+    input_label: protein_source
+
+protein_target:
+    is_a: protein
+    represented_as: node
+    preferred_id: uniprot
+    input_label: protein_target
+
+pathway:
+    represented_as: node
+    preferred_id: reactome
+    input_label: pathway
+    properties:
+        pathway_name: str
+        pathway_description: str
+        source_database: str
+        is_synthetic: str
+
+#-------------------------------------------------------------------
+#------------------      RELATIONSHIPS (EDGES)     -----------------
+#-------------------------------------------------------------------
+#====   PARENT EDGES
+protein protein interaction:
+    is_a: pairwise molecular interaction
+    represented_as: edge
+    input_label: protein_protein_interaction
+    properties:
+        is_directed: bool
+        is_stimulation: bool
+        is_inhibition: bool
+        consensus_direction: bool
+        consensus_stimulation: bool
+        consensus_inhibition: bool
+
+#====   INHERITED EDGES
+activation:
+    is_a: protein protein interaction
+    inherit_properties: true
+    represented_as: edge
+    input_label: activation
+
+binding:
+    is_a: protein protein interaction
+    inherit_properties: true
+    represented_as: edge
+    input_label: binding
+
+inhibition:
+    is_a: protein protein interaction
+    inherit_properties: true
+    represented_as: edge
+    input_label: inhibition
+
+phosphorylation:
+    is_a: protein protein interaction
+    inherit_properties: true
+    represented_as: edge
+    input_label: phosphorylation
+
+ubiquitination:
+    is_a: protein protein interaction
+    inherit_properties: true
+    represented_as: edge
+    input_label: ubiquitination
+
+protein participates in pathway:
+    is_a: participates in
+    represented_as: edge
+    input_label: protein_participates_in_pathway
+    properties:
+        relationship_type: str
+        evidence_code: str

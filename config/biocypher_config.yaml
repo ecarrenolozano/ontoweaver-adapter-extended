@@ -1,0 +1,19 @@
+biocypher:
+  offline: true
+  debug: false
+  schema_config_path: config/schema_config.yaml
+  cache_directory: .cache
+
+  # Ontology configuration
+  head_ontology:
+      url: https://github.com/biolink/biolink-model/raw/v3.2.1/biolink-model.owl.ttl
+      root_node: entity
+
+neo4j:
+  database_name: neo4j
+  delimiter: '\t'
+  array_delimiter: '|'
+  edge_labels_order: Leaves
+  skip_duplicate_nodes: true
+  skip_bad_relationships: true
+  import_call_bin_prefix: /home/ecarreno/.config/neo4j-desktop/Application/Data/dbmss/dbms-07a1917c-3c99-4b82-a992-543fef256452/bin/

@@ -1,0 +1,73 @@
+row:
+    map:
+        column: uniprot_id
+        to_subject: protein_source
+        final_type: protein
+
+transformers:
+    - reconcile_pathway_field:
+        column: pathway_id
+        repair_field: pathway_id
+        to_object: pathway
+        via_relation: protein_participates_in_pathway
+    - reconcile_pathway_field:
+        column: gene_symbol
+        repair_field: genesymbol
+        to_property: genesymbol
+        for_subject: protein_source
+    - reconcile_pathway_field:
+        column: gene_symbol
+        repair_field: raw_genesymbol
+        to_property: raw_genesymbol
+        for_subject: protein_source
+    - reconcile_pathway_field:
+        column: ncbi_tax_id
+        repair_field: ncbi_tax_id
+        to_property: ncbi_tax_id
+        for_subject: protein_source
+    - reconcile_pathway_field:
+        column: entity_type_source
+        repair_field: entity_type_source
+        to_property: entity_type
+        for_subject: protein_source
+    - reconcile_pathway_field:
+        column: gene_symbol
+        repair_field: data_quality_note
+        to_property: data_quality_note
+        for_subject: protein_source
+    - reconcile_pathway_field:
+        column: pathway_name
+        repair_field: pathway_name
+        to_property: pathway_name
+        for_object: pathway
+    - reconcile_pathway_field:
+        column: pathway_description
+        repair_field: pathway_description
+        to_property: pathway_description
+        for_object: pathway
+    - reconcile_pathway_field:
+        column: source_database
+        repair_field: source_database
+        to_property: source_database
+        for_object: pathway
+    - reconcile_pathway_field:
+        column: is_synthetic
+        repair_field: is_synthetic
+        to_property: is_synthetic
+        for_object: pathway
+    - reconcile_pathway_field:
+        column: relationship_type
+        repair_field: relationship_type
+        to_property: relationship_type
+        for_object:
+            - protein_participates_in_pathway
+    - reconcile_pathway_field:
+        column: evidence_code
+        repair_field: evidence_code
+        to_property: evidence_code
+        for_object:
+            - protein_participates_in_pathway
+
+metadata:
+    - source: "Synthetic Reactome-like protein pathway dataset"
+    - version: "tutorial-example"

@@ -1,0 +1,133 @@
+row: # The meaning of an entry in the input table.
+    map:
+        column: source
+        to_subject: protein_source
+        final_type: protein
+
+transformers: # How to map cells to nodes and edges.
+    - map: # Map a column to a node.
+        column: target
+        match_type_from_column: type
+        match:
+            - (?i)^activation$:
+                    to_object: protein_target
+                    final_type: protein
+                    via_relation: activation
+            - (?i)^binding$:
+                    to_object: protein_target
+                    final_type: protein
+                    via_relation: binding
+            - (?i)^inhibition$:
+                    to_object: protein_target
+                    final_type: protein
+                    via_relation: inhibition
+            - (?i)^phosphorylation$:
+                    to_object: protein_target
+                    final_type: protein
+                    via_relation: phosphorylation
+            - (?i)^ubiquitination$:
+                    to_object: protein_target
+                    final_type: protein
+                    via_relation: ubiquitination
+            - ^.*$:
+                    to_object: protein_target
+                    final_type: protein
+                    via_relation: protein_protein_interaction
+    - map: # Map a column to an edge.
+        column: is_directed
+        to_property: is_directed
+        for_object:
+            - protein_protein_interaction
+            - activation
+            - binding
+            - inhibition
+            - phosphorylation
+            - ubiquitination
+    - map:
+        column: is_stimulation
+        to_property: is_stimulation
+        for_object:
+            - protein_protein_interaction
+            - activation
+            - binding
+            - inhibition
+            - phosphorylation
+            - ubiquitination
+    - map:
+        column: is_inhibition
+        to_property: is_inhibition
+        for_object:
+            - protein_protein_interaction
+            - activation
+            - binding
+            - inhibition
+            - phosphorylation
+            - ubiquitination
+    - map:
+        column: consensus_direction
+        to_property: consensus_direction
+        for_object:
+            - protein_protein_interaction
+            - activation
+            - binding
+            - inhibition
+            - phosphorylation
+            - ubiquitination
+    - map:
+        column: consensus_stimulation
+        to_property: consensus_stimulation
+        for_object:
+            - protein_protein_interaction
+            - activation
+            - binding
+            - inhibition
+            - phosphorylation
+            - ubiquitination
+    - map:
+        column: consensus_inhibition
+        to_property: consensus_inhibition
+        for_object:
+            - protein_protein_interaction
+            - activation
+            - binding
+            - inhibition
+            - phosphorylation
+            - ubiquitination
+    - reconcile_gene_symbol:
+        column: source_genesymbol
+        to_property: genesymbol
+        for_subject: protein_source
+    - reconcile_gene_symbol:
+        column: source_genesymbol
+        raw: true
+        to_property: raw_genesymbol
+        for_subject: protein_source
+    - map:
+        column: ncbi_tax_id_source
+        to_property: ncbi_tax_id
+        for_subject: protein_source
+    - map:
+        column: entity_type_source
+        to_property: entity_type
+        for_subject: protein_source
+    - reconcile_gene_symbol:
+        column: target_genesymbol
+        to_property: genesymbol
+        for_object: protein_target
+    - reconcile_gene_symbol:
+        column: target_genesymbol
+        raw: true
+        to_property: raw_genesymbol
+        for_object: protein_target
+    - map:
+        column: ncbi_tax_id_target
+        to_property: ncbi_tax_id
+        for_object: protein_target
+    - map:
+        column: entity_type_target
+        to_property: entity_type
+        for_object: protein_target
+
+metadata: # Optional properties added to every node and edge.
+    - source: "Synthetic protein interaction dataset"
+    - version: "tutorial-example"
